@@ -8,10 +8,6 @@ danbi2990. This fork adds environment-variable expansion, automatic shell
 detection, unresolved-variable protection, path inference, and folder opening
 in a new VS Code window.
 
-Built for file-based conversations with AI agents: when an agent mentions a
-path, URL, or Markdown target in its response, Open Path lets you jump there
-immediately instead of manually navigating through your workspace.
-
 ## Why This Fork Exists
 
 The original Open Target extension made navigation easier when working with AI
