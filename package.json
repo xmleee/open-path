@@ -1,0 +1,93 @@
+{
+  "name": "open-path",
+  "displayName": "Open Path",
+  "description": "Open links, URLs, file paths, and folders. Based on danbi2990/open-target with environment-variable and folder-opening enhancements.",
+  "version": "0.0.10",
+  "publisher": "xmleee",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xmleee/open-path.git"
+  },
+  "homepage": "https://github.com/xmleee/open-path#readme",
+  "bugs": {
+    "url": "https://github.com/xmleee/open-path/issues"
+  },
+  "icon": "resources/icon.png",
+  "galleryBanner": {
+    "color": "#0A1826",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.85.2"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:open-path.openPathUnderCursor"
+  ],
+  "main": "./out/src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "open-path.openPathUnderCursor",
+        "title": "Open Path: Open Under Cursor"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "open-path.openPathUnderCursor",
+        "key": "ctrl+enter",
+        "mac": "cmd+enter",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "Open Path",
+      "properties": {
+        "open-path.resolveEnvironmentVariables": {
+          "type": "boolean",
+          "default": false,
+          "description": "Resolve environment variables in local file paths before opening them."
+        },
+        "open-path.environmentVariableFormat": {
+          "type": "string",
+          "default": "dollar",
+          "enum": [
+            "dollar",
+            "braced",
+            "percent",
+            "all"
+          ],
+          "enumDescriptions": [
+            "Resolve $VAR references.",
+            "Resolve ${VAR} references.",
+            "Resolve %VAR% references.",
+            "Resolve all supported formats."
+          ],
+          "description": "Environment variable syntax to resolve when Open Path: Resolve Environment Variables is enabled."
+        },
+        "open-path.inferEnvironmentVariablesFromPaths": {
+          "type": "boolean",
+          "default": true,
+          "description": "When a leading environment variable cannot be read, infer its value from existing ancestor paths before opening the target."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -w -p .",
+    "test": "npm run compile && tsx --test test/**/*.test.ts",
+    "package": "vsce package",
+    "publish:marketplace": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/node": "^24.6.0",
+    "@types/vscode": "^1.105.0",
+    "@vscode/vsce": "^3.6.2",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.3"
+  }
+}
