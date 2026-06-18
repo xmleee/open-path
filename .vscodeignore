@@ -1,0 +1,8 @@
+.git/**
+.gitignore
+.vscodeignore
+node_modules/**
+*.vsix
+*.zip
+*.log
+PUBLISHING.md
