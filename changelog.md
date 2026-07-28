@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.11
+
+- Enable environment variable resolution by default
+
 ## Unreleased
 
 - Rename the fork to Open Path under publisher xmleee
