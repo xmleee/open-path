@@ -2,6 +2,8 @@
 
 Open links, URLs, file paths, and folders directly from the current editor line.
 
+![Open Path demonstration](https://raw.githubusercontent.com/xmleee/open-path/main/resources/open-path-demo.gif)
+
 ## Use It
 
 1. Put the cursor on a link or path, or anywhere on the same line.

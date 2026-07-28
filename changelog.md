@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.13
+
+- Load the animated README demonstration from its public GitHub URL
+
+## 0.0.12
+
+- Add an animated usage demonstration to the Marketplace README
+
 ## 0.0.11
 
 - Enable environment variable resolution by default

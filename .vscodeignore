@@ -2,6 +2,7 @@
 .gitignore
 .vscodeignore
 node_modules/**
+tools/**
 *.vsix
 *.zip
 *.log
