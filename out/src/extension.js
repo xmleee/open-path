@@ -96,7 +96,7 @@ function getShellName(shell) {
     return shell.split(/[\\/]/).pop()?.replace(/\.exe$/i, "").toLowerCase() ?? "";
 }
 function getUnixShell() {
-    return process.env.SHELL ?? (process.platform === "darwin" ? "/bin/zsh" : "/bin/bash");
+    return vscode.env.shell || process.env.SHELL || (process.platform === "darwin" ? "/bin/zsh" : "/bin/bash");
 }
 function getShellCommandFromProfileSource(source) {
     if (typeof source !== "string") {
@@ -149,18 +149,21 @@ function getShellCommandFromProfileName(profileName) {
     return undefined;
 }
 function getActiveTerminalShellConfiguration() {
-    const options = vscode.window.activeTerminal?.creationOptions;
-    if (!options || typeof options !== "object") {
+    const activeTerminal = vscode.window.activeTerminal;
+    if (!activeTerminal) {
         return undefined;
     }
-    const shellPath = normalizeShellPath(options.shellPath);
+    const options = activeTerminal.creationOptions;
+    const shellPath = (options && typeof options === "object"
+        ? normalizeShellPath(options.shellPath)
+        : undefined) ?? getShellCommandFromProfileName(activeTerminal.name);
     if (!shellPath) {
         return undefined;
     }
     return {
         command: shellPath,
-        profileArgs: normalizeShellArgs(options.shellArgs),
-        source: "activeTerminal",
+        profileArgs: options && typeof options === "object" ? normalizeShellArgs(options.shellArgs) : [],
+        source: `activeTerminal:${activeTerminal.name}`,
     };
 }
 function getConfiguredTerminalShell(documentUri) {
@@ -251,7 +254,7 @@ function createShellEnvironmentCommand(shellConfiguration) {
         };
     }
     if (kind === "csh") {
-        return { command: shellConfiguration.command, args: [...shellConfiguration.profileArgs, "-c", "env"] };
+        return { command: shellConfiguration.command, args: [...shellConfiguration.profileArgs, "-i", "-c", "env"] };
     }
     if (kind === "fish") {
         return { command: shellConfiguration.command, args: [...shellConfiguration.profileArgs, "-lc", "env"] };
@@ -307,9 +310,9 @@ function createShellVariableReadCommand(names, documentUri) {
     }
     if (kind === "csh") {
         const cshCommands = names
-            .map((name) => `if ($?${name}) echo ${name}="$${name}"`)
-            .join(" ; ");
-        return { command: shellConfiguration.command, args: [...shellConfiguration.profileArgs, "-c", cshCommands] };
+            .map((name) => `if ($?${name}) then\n  echo ${name}="$${name}"\nendif`)
+            .join("\n");
+        return { command: shellConfiguration.command, args: [...shellConfiguration.profileArgs, "-i", "-c", cshCommands] };
     }
     if (kind === "fish") {
         const fishCommands = names
