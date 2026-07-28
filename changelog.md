@@ -1,9 +1,5 @@
 # Changelog
 
-## 0.0.14
-
-- Infer a leading environment-variable root when the target file is generated later but its parent directory already exists
-
 ## 0.0.13
 
 - Load the animated README demonstration from its public GitHub URL

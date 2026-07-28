@@ -133,18 +133,10 @@ function inferEnvironmentVariablePath(pathText, documentPath, options) {
     if (options.workspacePath && !candidateRoots.includes(options.workspacePath)) {
         candidateRoots.push(options.workspacePath);
     }
-    const candidatePaths = candidateRoots.map((root) => path.resolve(root, leadingVariable.remainder));
-    for (const candidatePath of candidatePaths) {
+    for (const root of candidateRoots) {
+        const candidatePath = path.resolve(root, leadingVariable.remainder);
         if (pathExists(candidatePath)) {
             return candidatePath;
-        }
-    }
-    const remainderDirectory = path.dirname(leadingVariable.remainder);
-    if (remainderDirectory !== ".") {
-        for (const candidatePath of candidatePaths) {
-            if (pathExists(path.dirname(candidatePath))) {
-                return candidatePath;
-            }
         }
     }
     return pathText;
