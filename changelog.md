@@ -1,10 +1,5 @@
 # Changelog
 
-## 0.0.15
-
-- Read csh/tcsh variables through an interactive shell so interactive startup configuration is applied
-- Use the active terminal name and VS Code's default shell when the terminal creation path is unavailable
-
 ## 0.0.14
 
 - Infer a leading environment-variable root when the target file is generated later but its parent directory already exists

@@ -2,7 +2,7 @@
   "name": "open-path",
   "displayName": "Open Path",
   "description": "Open links, URLs, file paths, and folders. Based on danbi2990/open-target with environment-variable and folder-opening enhancements.",
-  "version": "0.0.15",
+  "version": "0.0.14",
   "publisher": "xmleee",
   "license": "MIT",
   "repository": {
