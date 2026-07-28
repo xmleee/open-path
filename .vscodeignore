@@ -3,6 +3,7 @@
 .vscodeignore
 node_modules/**
 tools/**
+resources/open-path-demo.gif
 *.vsix
 *.zip
 *.log
