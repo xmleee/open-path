@@ -51,7 +51,7 @@ shows a warning instead of opening an incorrect path.
 
 If a leading variable such as `$PROJECT/path/to/file` cannot be read,
 `open-path.inferEnvironmentVariablesFromPaths` can infer it from existing
-ancestor directories only when the resulting path exists.
+ancestor directories when the target or its parent directory exists.
 
 Choose the accepted syntax with `open-path.environmentVariableFormat`:
 

@@ -2,6 +2,7 @@
 .gitignore
 .vscodeignore
 node_modules/**
+test/**
 tools/**
 resources/open-path-demo.gif
 *.vsix
